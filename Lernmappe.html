@@ -310,9 +310,9 @@ function tagesstand() {
     });
     (t.korrekturen || []).forEach((k) => { if (k.datum === heute) korrekturen.push({ titel: k.titel, ergebnis: k.ergebnis || "", punkte: k.punkte || "" }); });
     if (t.klausur && t.klausur >= heute) {
-      const st = (S.stoff || {})[stoffSchluessel(t)], tb = tageBis(t.klausur), stoff = st && st.text ? st.text : "";
+      const st = (S.stoff || {})[stoffSchluessel(t)], tb = tageBis(t.klausur), stoff = st && st.text ? st.text : t.stoff || "";
       // Die Zeile landet so im Abendbericht: mit Valentinas Antwort auf „Was kommt dran?“ (oder dem Hinweis, dass sie fehlt)
-      const zusatz = stoff ? ` – 🗒️ Laut Valentina kommt dran: „${stoff.slice(0, 600)}“` : tb >= 1 && tb <= STOFF_FRAGE_TAGE ? " – 🗒️ Noch nicht aufgeschrieben, was drankommt" : "";
+      const zusatz = stoff ? ` – 🗒️ ${st && st.text ? "Laut Valentina" : "Laut Schule"} kommt dran: „${stoff.slice(0, 600)}“` : tb >= 1 && tb <= STOFF_FRAGE_TAGE ? " – 🗒️ Noch nicht aufgeschrieben, was drankommt" : "";
       klausuren.push({ titel: `${t.fach}: ${t.titel}${zusatz}`, datum: t.klausur, tage: tb, stoff, stoffAm: st && st.am ? st.am : "" });
     }
   });
@@ -1767,6 +1767,7 @@ const stoffSchluessel = (t) => `${t.id}|${t.klausur}`;
 function stoffOffen() {
   const st = S.stoff || {}, heute = heuteISO();
   return LM.themen.filter((t) => t.klausur && tageBis(t.klausur) >= 1 && tageBis(t.klausur) <= STOFF_FRAGE_TAGE)
+    .filter((t) => !t.stoff)   // Stoff steht schon im Thema (z. B. Mail der Lehrerin): nicht mehr fragen
     .filter((t) => { const e = st[stoffSchluessel(t)]; return !(e && e.text) && !(e && e.spaeter === heute); })
     .sort((a, b) => a.klausur.localeCompare(b.klausur));
 }
