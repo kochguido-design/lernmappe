@@ -187,6 +187,7 @@ textarea.bericht{width:100%;min-height:300px;font:inherit;font-size:.95rem;paddi
 .ergebnis-knopf{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--green-soft);border:2px solid var(--green);color:var(--ink);border-radius:16px;padding:14px 18px;text-decoration:none;margin:10px 0 6px}
 .ergebnis-knopf b{font-family:var(--font-display);font-size:1.12rem;display:block}
 .ergebnis-knopf small{color:var(--ink-soft)}
+details.vorbei{margin-top:14px;color:#666}details.vorbei summary{cursor:pointer}
 .stoff-knopf{background:#fff4cc;border-color:#e2b200}
 .neu-zahl{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.88rem;white-space:nowrap;vertical-align:middle}
 .wartet-zahl{display:inline-block;background:var(--panel);color:var(--ink-soft);border-radius:999px;padding:2px 10px;font-weight:700;font-size:.88rem;white-space:nowrap}
@@ -306,7 +307,7 @@ function tagesstand() {
       const abgehakt = !!(S.plan[t.id] || {})[i];
       if (s.datum === heute) ziele.push({ thema: `${t.fach}: ${t.titel}`, titel: s.titel, dauer: s.dauer || 20, abgehakt,
         aufgaben: (s.aufgaben || []).map((a, j) => ({ text: ohneZeichen(a.text).slice(0, 160), erledigt: aufgabeStand(t, i, j).ok })) });
-      else if (s.datum && s.datum < heute && !abgehakt && (!t.klausur || t.klausur >= heute)) offen.push(`${t.titel}, ${datumKurz(s.datum)}: ${s.titel}`);
+      else if (s.datum && s.datum < heute && !abgehakt && !arbeitVorbei(t)) offen.push(`${t.titel}, ${datumKurz(s.datum)}: ${s.titel}`);
     });
     (t.korrekturen || []).forEach((k) => { if (k.datum === heute) korrekturen.push({ titel: k.titel, ergebnis: k.ergebnis || "", punkte: k.punkte || "" }); });
     if (t.klausur && t.klausur >= heute) {
@@ -317,7 +318,7 @@ function tagesstand() {
     }
   });
   if (wdhPflicht()) offen.unshift(`🔁 Fehler-Wiederholung: ${wdhHeute().length} Aufgaben noch nicht gemacht`);
-  const aktuell = LM.themen.map((t) => { const i = aktuellerSchritt(t); return i < 0 ? null : { thema: `${t.fach}: ${t.titel}`, titel: t.lernplan[i].titel, datum: t.lernplan[i].datum || "", freiAb: wartetBis(t, i) || "" }; }).filter(Boolean);
+  const aktuell = LM.themen.map((t) => { const i = aktuellerSchritt(t); return i < 0 || arbeitVorbei(t) ? null : { thema: `${t.fach}: ${t.titel}`, titel: t.lernplan[i].titel, datum: t.lernplan[i].datum || "", freiAb: wartetBis(t, i) || "" }; }).filter(Boolean);
   const wiederholung = { faellig: wdhFaellig().length, inWiederholung: Object.keys(S.wdh || {}).length, geschafft: S.wdhGeschafft || 0, heuteGemacht: S.wdhErledigt === heute };
   return { aktuell, datum: heute, name: KIND.name, minuten: Math.round(tg.sekunden / 60), tag: tg, ziele, offen, korrekturen, klausuren, wiederholung, gesendetUm: new Date().toLocaleTimeString("de-DE") };
 }
@@ -381,7 +382,7 @@ function naechsterSchritt() {
   const heute = heuteISO();
   // Im Endspurt ist „Als Nächstes“ nur das Endspurt-Fach, alles andere kommt als „Zwischendurch“.
   const endspurt = endspurtThemen();
-  const aktiv = endspurt.length ? endspurt.slice() : LM.themen.filter((t) => !t.klausur || tageBis(t.klausur) >= 0);
+  const aktiv = endspurt.length ? endspurt.slice() : LM.themen.filter((t) => !arbeitVorbei(t));
   aktiv.sort((a, b) => (a.klausur || "9999").localeCompare(b.klausur || "9999"));
   for (const t of aktiv) {
     const i = aktuellerSchritt(t);
@@ -415,7 +416,7 @@ function endspurtThemen() {
 // zuerst immerDabei, dann nach dem Termin der Arbeit, dann Themen ohne Arbeit.
 function dabeiSchritte() {
   const e = endspurtThemen(), heute = heuteISO();
-  return LM.themen.filter((t) => e.indexOf(t) < 0 && (!t.klausur || tageBis(t.klausur) >= 0))
+  return LM.themen.filter((t) => e.indexOf(t) < 0 && !arbeitVorbei(t))
     .sort((a, b) => (!!b.immerDabei - !!a.immerDabei) || (a.klausur || "9999").localeCompare(b.klausur || "9999"))
     .map((t) => { const i = aktuellerSchritt(t), s = i >= 0 ? t.lernplan[i] : null;
       return s && !wartetBis(t, i) && (!s.datum || s.datum <= heute) ? { t, i, s } : null; }).filter(Boolean);
@@ -437,7 +438,8 @@ function linkZu(t, ziel) {
 // ---------- Startseite ----------
 function seiteStart() {
   const n = naechsterSchritt();
-  const themen = LM.themen.slice().sort((a, b) => (arbeitVorbei(a) - arbeitVorbei(b)) || (a.klausur || "9999").localeCompare(b.klausur || "9999"));
+  const themen = LM.themen.filter((t) => !arbeitVorbei(t)).sort((a, b) => (a.klausur || "9999").localeCompare(b.klausur || "9999"));
+  const vorbei = LM.themen.filter(arbeitVorbei);
   const fokus = fokusThemen(), istFokus = (t) => fokus.indexOf(t) >= 0;
   const nebenbei = n && fokus.length && !istFokus(n.t);
   const fokusWartet = wartendeSchritte().filter((w) => istFokus(w.t));
@@ -477,6 +479,7 @@ function seiteStart() {
         ${f.gesamt ? `<div class="balken"><span data-w="${f.prozent}"></span></div><small class="leise">${f.fertig} von ${f.gesamt} Schritten geschafft</small>` : ""}
       </a>`; }).join("")}</div>`
       : `<p class="leise">Noch keine Themen in der Mappe. Papa legt sie mit Claude an.</p>`}
+    ${vorbei.length ? `<details class="vorbei"><summary>📦 Vorbei (${vorbei.length}) · nur zum Nachschauen, musst du nicht mehr machen</summary><p>${vorbei.map((t) => `<a href="#/t/${t.id}/plan">${esc(t.fach)}: ${esc(t.titel)}</a>`).join(" · ")}</p></details>` : ""}
     <div class="knoepfe" style="margin-top:28px"><a class="btn" href="#/foto">📷 Meine Lösung hochladen</a><a class="btn" href="#/buch">📚 Buchseiten schicken</a><a class="btn gut" href="#/ergebnisse">📬 Meine Ergebnisse</a></div>
     <div class="knoepfe"><a class="btn hell" href="#/nachrichten">💬 Papa schreiben${neueBriefe() ? ` <span class="neu-zahl">${neueBriefe()} neu</span>` : ""}</a><a class="btn hell" href="#/bericht">✉️ Fortschritt an Papa schicken</a></div>
     <div class="fuss">
@@ -935,7 +938,10 @@ function wdhInhalt(e) {
 // Inhalt mit alt: true) kommen „immer wieder mal“: höchstens WDH_ALT_PRO_TAG pro Tag, mehr nur, wenn sonst nichts fällig ist.
 const WDH_ALT_PRO_TAG = 2;
 const WDH_DABEI_PRO_TAG = 2; // im Endspurt: so viele Fehler aus anderen Fächern (zuerst immerDabei, also NuT und Mathe)
-const arbeitVorbei = (t) => !!(t && t.klausur && tageBis(t.klausur) < 0);
+// Vorbei (Guido und Valentina 26.12.2026): Arbeit geschrieben (klausur in der Vergangenheit) oder Thema mit vorbei: true.
+// Solche Themen kommen nicht mehr in „Als Nächstes“, „Zwischendurch“, die Fehler-Wiederholung und den Tagesbericht.
+// Sie stehen nur noch zum freiwilligen Nachschauen unter „📦 Vorbei“ auf der Startseite.
+function arbeitVorbei(t) { return !!(t && (t.vorbei || (t.klausur && tageBis(t.klausur) < 0))); }
 function wdhRang(e) {
   const t = thema(e.t), x = wdhInhalt(e);
   if (arbeitVorbei(t) || (x && x.alt)) return 3;
@@ -945,7 +951,7 @@ function wdhRang(e) {
 function wdhFaellig() {
   const heute = heuteISO();
   return Object.keys(S.wdh || {}).map((k) => Object.assign({ key: k }, S.wdh[k]))
-    .filter((e) => e.faellig <= heute && wdhInhalt(e))
+    .filter((e) => e.faellig <= heute && wdhInhalt(e) && wdhRang(e) < 3) // Vorbei und alt: nicht mehr abfragen (26.12.)
     .sort((a, b) => wdhRang(a) - wdhRang(b) || a.faellig.localeCompare(b.faellig) || a.key.localeCompare(b.key));
 }
 function wdhHeute() {
