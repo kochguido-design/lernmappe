@@ -107,13 +107,15 @@ a.karte:hover,button.karte:hover{border-color:var(--royal)}
 .atl-fenster svg{display:block;max-width:none}
 .atl-fenster text{font-family:var(--font-body);fill:#1b2333;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:2.2px;stroke-linejoin:round;pointer-events:none}
 .atl-lh{text-decoration:underline}
-.atl-fenster .atl-gross{font-weight:700}
+.atl-fenster .atl-dick{font-weight:700}
 .atl-fenster .atl-berg{fill:#3b2a1a}
 .atl-fenster .atl-fluss,.atl-fenster .atl-see{fill:#1766a6;font-style:italic}
 .atl-fenster .atl-meer,.atl-fenster .atl-ozean{fill:#1766a6;font-style:italic;letter-spacing:.08em;stroke:none}
 .atl-fenster .atl-gebirge{fill:#7a3d10;font-style:italic;font-weight:700}
 .atl-fenster .atl-landschaft{fill:#33611f;font-style:italic}
 .atl-fenster .atl-insel{fill:#3c3c3c;font-style:italic}
+.atl-fenster .atl-bundesland{fill:#5b2440;font-weight:700}
+.atl-fenster .atl-gross{fill:#1b2333;font-weight:700;letter-spacing:.06em}
 .atl-fenster .atl-staat{fill:#8d4a6b;letter-spacing:.1em}
 .atl-fenster .atl-kontinent{fill:#8d4a6b;font-weight:700;letter-spacing:.14em}
 .atl-fenster .atl-grad{fill:#3d4c66;font-weight:700}
@@ -2083,7 +2085,7 @@ function seiteBericht() {
 // Register daraus berechnet, damit beides immer zusammenpasst. Blättern mit Pfeilen oder Wischen, wie im Papier-Atlas:
 // Das Register nennt nur Seite und Planquadrat, es springt nicht zur Karte. Übungen mit atlas: true zeigen „Atlas öffnen“.
 const ATLAS_FARBEN = ["#b9dba0", "#f3e6a0", "#dcae6c", "#a8733f"];
-const ATLAS_ART = { meer: "Meer", ozean: "Ozean", gebirge: "Gebirge", landschaft: "Landschaft", insel: "Insel", see: "See", staat: "Staat", kontinent: "Kontinent" };
+const ATLAS_ART = { meer: "Meer", ozean: "Ozean", gebirge: "Gebirge", landschaft: "Landschaft", insel: "Insel", see: "See", staat: "Staat", kontinent: "Kontinent", bundesland: "Bundesland", gross: "Landschaft" };
 const ATLAS_ABC = "ABCDEFGHIJKLMN";
 // Ortszeichen: r = Radius, s = Schriftgröße (Anteil)
 const ATLAS_ORT = { haupt: { r: 5, s: 1.08 }, s1: { r: 4.6, s: 1.05 }, s2: { r: 4, s: 1 }, s3: { r: 3.2, s: .88 }, s4: { r: 2.4, s: .8 } };
@@ -2110,9 +2112,11 @@ function atlasRegister() {
     const k = LM.atlas.karten[s.karte], pr = atlasProjektion(k);
     const dazu = (n, art, p) => { const f = pr.feld(p); if (!f) return;
       const name = atlasName(n), key = name + "|" + art; (m[key] = m[key] || { name, art, wo: [] }).wo.push({ seite: s.nr, feld: f }); };
-    k.orte.forEach((o) => dazu(o.n, "", o.p));
-    k.berge.forEach((o) => dazu(o.n, "Berg", o.p));
-    k.fluesse.forEach((o) => dazu(o.n, "Fluss", o.l));
+    if (!k.registerNurNamen) {
+      k.orte.forEach((o) => dazu(o.n, "", o.p));
+      k.berge.forEach((o) => dazu(o.n, "Berg", o.p));
+      k.fluesse.forEach((o) => dazu(o.n, "Fluss", o.l));
+    }
     k.namen.forEach((o) => dazu(o.n, ATLAS_ART[o.t] || "", o.p));
   });
   return Object.keys(m).map((x) => m[x]).sort((a, b) => a.name.localeCompare(b.name, "de"));
@@ -2171,7 +2175,8 @@ function atlasKarteSvg(k) {
   t.push(`<rect width="${pr.B}" height="${atl1(pr.H)}" fill="#cfe6f5"/>`);
   if (k.nachbarn) t.push(`<path d="${flaeche(k.nachbarn)}" fill="#efe9dc" stroke="#9fb4c4" stroke-width="1"/>`);
   t.push(`<path d="${land}" fill="${ATLAS_FARBEN[0]}"/><clipPath id="atl-land"><path d="${land}"/></clipPath><g clip-path="url(#atl-land)">`
-    + k.hoehen.map((h) => `<path d="${pfad(h.p, true)}" fill="${ATLAS_FARBEN[h.stufe]}" stroke="${ATLAS_FARBEN[h.stufe]}" stroke-width="7" stroke-linejoin="round"/>`).join("") + "</g>");
+    + k.hoehen.map((h) => `<path d="${pfad(h.p, true)}" fill="${ATLAS_FARBEN[h.stufe]}" stroke="${ATLAS_FARBEN[h.stufe]}" stroke-width="7" stroke-linejoin="round"/>`).join("")
+    + (k.flaechen || []).map((f) => `<path d="${pfad(f.p, true)}" fill="${f.farbe}"${k.grenzen ? ` stroke="#8d4a6b" stroke-width="${atl1(1.6 * kl)}" stroke-linejoin="round"` : ""}/>`).join("") + "</g>");
   t.push(`<path d="${land}" fill="none" stroke="${k.nachbarn ? "#8d4a6b" : "#6f8ea3"}" stroke-width="${atl1((k.nachbarn ? 2.2 : 1.1) * kl)}" stroke-linejoin="round"/>`);
   if (k.eis) t.push(`<path d="${flaeche(k.eis)}" fill="#fff" stroke="#9fb4c4" stroke-width="1"/>`);
   t.push(`<path d="${flaeche(k.wasser)}" fill="#8fc3e6" stroke="#4b8fc0" stroke-width=".8"/>`);
@@ -2183,8 +2188,8 @@ function atlasKarteSvg(k) {
   for (let i = 1; i < k.zeilen; i++) pq.push(`M0 ${atl1(i * pr.zelle)}H${pr.B}`);
   t.push(`<path d="${pq.join("")}" stroke="#2343a6" stroke-width="${atl1(1.2 * kl)}" opacity=".5"/>`);
   // Namen, Flüsse, Berge, Orte
-  const groesse = { ozean: 1.35, meer: 1.15, kontinent: 1.35, staat: 1, landschaft: .95, gebirge: .95, insel: .85, see: .85 };
-  k.namen.forEach((o) => { const q = pr.xy(o.p); t.push(text(q[0], q[1], o.n, "atl-" + o.t, gr * groesse[o.t], `text-anchor="middle"`)); });
+  const groesse = { ozean: 1.35, meer: 1.15, kontinent: 1.35, staat: 1, bundesland: 1.05, gross: 1.25, landschaft: .95, gebirge: .95, insel: .85, see: .85 };
+  k.namen.forEach((o) => { if (o.nurRegister) return; const q = pr.xy(o.p); t.push(text(q[0], q[1], o.n, "atl-" + o.t, gr * groesse[o.t], `text-anchor="middle"`)); });
   k.fluesse.forEach((f) => { const q = pr.xy(f.l); t.push(text(q[0], q[1], f.n, "atl-fluss", gr * .85, `text-anchor="middle"`)); });
   const beschriften = (o, q, s, klasse, a, r) => {
     const l = o.l || "r", x = l === "l" ? q[0] - r - 2 : l === "r" ? q[0] + r + 2 : q[0], y = l === "o" ? q[1] - r - 3 : l === "u" ? q[1] + r + a * .85 : q[1] + a * .35;
@@ -2193,7 +2198,7 @@ function atlasKarteSvg(k) {
   k.berge.forEach((o) => { const q = pr.xy(o.p), r = gr * .45;
     t.push(`<path d="M${atl1(q[0])} ${atl1(q[1] - r)}l${atl1(r)} ${atl1(r * 1.7)}h${atl1(-2 * r)}z" fill="#3b2a1a"/>` + beschriften(o, q, `${o.n} ${o.h}`, "atl-berg", gr * .82, r)); });
   k.orte.forEach((o) => { const q = pr.xy(o.p), st = ATLAS_ORT[o.t];
-    t.push(atlasPunkt(q[0], q[1], o.t, gr / 12) + beschriften(o, q, o.n, "atl-ort" + (o.lh || o.t === "haupt" ? " atl-lh" : "") + (o.t === "haupt" || o.t === "s1" ? " atl-gross" : ""), gr * st.s, st.r * gr / 12)); });
+    t.push(atlasPunkt(q[0], q[1], o.t, gr / 12) + beschriften(o, q, o.n, "atl-ort" + (o.lh || o.t === "haupt" ? " atl-lh" : "") + (o.t === "haupt" || o.t === "s1" ? " atl-dick" : ""), gr * st.s, st.r * gr / 12)); });
   t.push(`<g id="atl-mess"></g>`);
   return `<svg id="atl-svg" viewBox="0 0 ${pr.B} ${atl1(pr.H)}" xmlns="http://www.w3.org/2000/svg">${t.join("")}</svg>`;
 }
@@ -2211,7 +2216,7 @@ function atlasLegende() {
       ${z(`<text x="30" y="17" text-anchor="middle" font-size="13" class="atl-lh">Kiel</text>`, "unterstrichen: Hauptstadt eines Staates oder Bundeslandes")}
       <h3 style="margin-top:14px">Landschaft</h3>${z(`<path d="M30 4l9 16H21z" fill="#3b2a1a"/>`, "Berg mit Höhe über dem Meeresspiegel (in Metern)")}${z(`<path d="M3 18Q18 2 32 13T57 9" fill="none" stroke="#2f7fc1" stroke-width="2.5"/>`, "Fluss")}${z(`<ellipse cx="30" cy="13" rx="20" ry="9" fill="#8fc3e6" stroke="#4b8fc0"/>`, "See")}</div>
     <div><h3>Linien und Flächen</h3>${z(`<path d="M3 13H57" stroke="#8d4a6b" stroke-width="3"/>`, "Umriss von Deutschland (Grenze und Küste)")}${z(`<path d="M3 13H57" stroke="#2343a6" stroke-width="1.5" opacity=".6"/>`, "Rand eines Planquadrats")}${z(`<path d="M3 17Q30 9 57 17" fill="none" stroke="#5a6b86" stroke-width="1.5"/>`, "Linie des Gradnetzes")}${z(kasten("#cfe6f5"), "Meer")}${z(kasten("#efe9dc"), "Nachbarland (ohne Höhen gezeichnet)")}${z(kasten("#fff"), "Eis")}
-      <h3 style="margin-top:14px">Landhöhen</h3>${LM.atlas.seiten.filter((x) => x.art === "karte").map((x) => `<p class="klein" style="margin:8px 0 2px"><b>${esc(x.titel.split(" – ")[0])}</b></p>`
+      <h3 style="margin-top:14px">Landhöhen</h3>${LM.atlas.seiten.filter((x) => x.art === "karte" && LM.atlas.karten[x.karte].stufen.length).map((x) => `<p class="klein" style="margin:8px 0 2px"><b>${esc(x.titel.split(" – ")[0])}</b></p>`
       + LM.atlas.karten[x.karte].stufen.map((n, i) => n ? z(kasten(ATLAS_FARBEN[i]), esc(n)) : "").reverse().join("")).join("")}</div></div>`;
 }
 function atlasAnleitung() {
@@ -2239,7 +2244,7 @@ function atlasKartenSeite(s) {
     <div class="atl-rahmen"><div class="atl-buchst"><div id="atl-b">${ATLAS_ABC.slice(0, k.spalten).split("").map((b) => `<span>${b}</span>`).join("")}</div></div>
       <div class="atl-mitte"><div class="atl-zahlen"><div id="atl-z">${ATLAS_ABC.slice(0, k.zeilen).split("").map((_, i) => `<span>${i + 1}</span>`).join("")}</div></div><div class="atl-fenster" id="atl-fenster"></div></div></div>
     <div class="atl-leiste" id="atl-leiste"></div>
-    <div class="atl-farben">${k.stufen.map((n, i) => n ? `<span><i style="background:${ATLAS_FARBEN[i]}"></i>${esc(n)}</span>` : "").join("")}</div>`;
+    <div class="atl-farben">${(k.legende || k.stufen.map((n, i) => [ATLAS_FARBEN[i], n])).map((l) => l[1] ? `<span><i style="background:${l[0]}"></i>${esc(l[1])}</span>` : "").join("")}${k.hinweis ? `<span>${fmt(k.hinweis)}</span>` : ""}</div>`;
 }
 function atlasKarteZeigen(k) {
   const f = $("#atl-fenster"), pr = atlasProjektion(k), breit = f.clientWidth, hoch = breit * pr.H / pr.B;
