@@ -79,6 +79,67 @@ a.karte:hover,button.karte:hover{border-color:var(--royal)}
 .btn:disabled{opacity:.5;cursor:default}
 .knoepfe{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 
+/* Digitaler Atlas */
+.atl-buch{perspective:1600px;margin:10px 0}
+.atl-seite{background:#fffdf6;border:1px solid #d9d2bd;border-radius:6px 14px 14px 6px;box-shadow:inset 14px 0 18px -14px rgba(60,40,10,.35),0 6px 22px rgba(40,30,10,.16);padding:18px 18px 8px 24px}
+.atl-seite.atl-vor{animation:atlvor .45s ease-out;transform-origin:left center}
+.atl-seite.atl-rueck{animation:atlzurueck .45s ease-out;transform-origin:right center}
+@keyframes atlvor{from{transform:rotateY(55deg);opacity:.3}to{transform:none;opacity:1}}
+@keyframes atlzurueck{from{transform:rotateY(-55deg);opacity:.3}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.atl-seite.atl-vor,.atl-seite.atl-rueck{animation:none}}
+.atl-seite h2{margin:0 0 8px;color:var(--royal)}
+.atl-kopfzeile{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px}
+.atl-kopfzeile p{margin:0}
+.atl-werkzeug{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px;min-height:44px}
+.atl-werkzeug button{background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;min-width:48px;padding:4px 12px;font-weight:700}
+.atl-werkzeug button.an{background:var(--royal);border-color:var(--royal);color:#fff}
+.atl-werkzeug button:disabled{opacity:.4}
+.atl-rahmen{border:1.5px solid #1b2333;background:#fff;-webkit-user-select:none;user-select:none}
+.atl-buchst{overflow:hidden;height:24px;border-bottom:1.5px solid #1b2333;padding-left:27px}
+.atl-buchst div{display:flex;height:100%}
+.atl-buchst span,.atl-zahlen span{flex:1;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--royal);font-size:.9rem}
+.atl-buchst span+span{border-left:1px solid #9aa6ba}
+.atl-zahlen span+span{border-top:1px solid #9aa6ba}
+.atl-mitte{display:flex;align-items:stretch}
+.atl-zahlen{flex:none;width:27px;overflow:hidden;border-right:1.5px solid #1b2333;position:relative}
+.atl-zahlen div{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column}
+.atl-fenster{flex:1;min-width:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.atl-fenster svg{display:block;max-width:none}
+.atl-fenster text{font-family:var(--font-body);fill:#1b2333;paint-order:stroke;stroke:rgba(255,255,255,.75);stroke-width:2.2px;stroke-linejoin:round;pointer-events:none}
+.atl-lh{text-decoration:underline}
+.atl-fenster .atl-gross{font-weight:700}
+.atl-fenster .atl-berg{fill:#3b2a1a}
+.atl-fenster .atl-fluss,.atl-fenster .atl-see{fill:#1766a6;font-style:italic}
+.atl-fenster .atl-meer,.atl-fenster .atl-ozean{fill:#1766a6;font-style:italic;letter-spacing:.08em;stroke:none}
+.atl-fenster .atl-gebirge{fill:#7a3d10;font-style:italic;font-weight:700}
+.atl-fenster .atl-landschaft{fill:#33611f;font-style:italic}
+.atl-fenster .atl-insel{fill:#3c3c3c;font-style:italic}
+.atl-fenster .atl-staat{fill:#8d4a6b;letter-spacing:.1em}
+.atl-fenster .atl-kontinent{fill:#8d4a6b;font-weight:700;letter-spacing:.14em}
+.atl-fenster .atl-grad{fill:#3d4c66;font-weight:700}
+.atl-fenster .atl-linie{fill:#c4302a}
+.atl-leiste{display:flex;align-items:center;margin:10px 0 6px;padding-left:27px}
+.atl-leiste i{height:10px;border:1.2px solid #1b2333;background:#fff;flex:none}
+.atl-leiste i.voll{background:#1b2333}
+.atl-leiste span{margin-left:10px;font-size:.9rem;line-height:1.25}
+.atl-farben{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.88rem;padding-left:27px}
+.atl-farben i{display:inline-block;width:26px;height:14px;border:1px solid #8b8b7a;margin-right:6px;vertical-align:-2px}
+.atl-fuss{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;color:var(--ink-soft)}
+.atl-fuss small{font-weight:400}
+.atl-blaettern{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.atl-inhalt a{display:flex;align-items:baseline;gap:8px;padding:11px 0;color:inherit;text-decoration:none;font-size:1.08rem}
+.atl-inhalt i{flex:1;border-bottom:2px dotted #9aa6ba}
+.atl-inhalt small{color:var(--ink-soft)}
+.atl-legende{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 24px}
+.atl-zeichen{display:flex;align-items:center;gap:10px;margin:5px 0;line-height:1.25}
+.atl-zeichen svg{flex:none}
+.atl-abc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.atl-abc button{background:var(--card);border:1.5px solid var(--line);border-radius:8px;min-width:44px;min-height:44px;font-weight:700}
+.atl-register{columns:3 230px;column-gap:28px}
+.atl-register section{margin-bottom:12px}
+.atl-register h3{color:var(--royal);border-bottom:1.5px solid var(--line);margin-bottom:4px}
+.atl-register p{margin:0;font-size:.93rem;line-height:1.5;break-inside:avoid}
+
 /* Lernplan */
 .schritt{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
 .schritt input{width:24px;height:24px;margin:2px 0 0;flex:none;accent-color:var(--green)}
@@ -431,6 +492,7 @@ function linkZu(t, ziel) {
   if (art === "merk") return `#/t/${t.id}/merk`;
   if (art === "korrektur") return `#/t/${t.id}/korrektur`;
   if (art === "fehlercheck") return `#/t/${t.id}/fehlercheck`;
+  if (art === "atlas") return "#/atlas/1";
   if (art === "probe") return id ? `#/t/${t.id}/probe/${id}` : `#/t/${t.id}/probe`;
   return `#/t/${t.id}/${art}/${id}`;
 }
@@ -469,6 +531,7 @@ function seiteStart() {
     ${dabeiKnopf}
     ${briefKnopf()}
     ${ergebnisKnopf()}
+    ${LM.atlas ? `<a class="weiter nebenbei" href="#/atlas/1"><div><small>Zum Blättern und Nachschlagen</small><b>🗺️ Mein digitaler Atlas</b></div><span class="pfeil">›</span></a>` : ""}
     <h2>Meine Themen</h2>
     ${themen.length ? `<div class="raster">${themen.map((t) => {
       const f = fortschritt(t), tb = t.klausur ? tageBis(t.klausur) : null;
@@ -545,6 +608,7 @@ function zielVorhanden(t, ziel) {
   if (art === "ueben") return (t.uebungen || []).some((x) => x.id === id);
   if (art === "diktat") return (t.diktate || []).some((x) => x.id === id);
   if (art === "probe") return proben(t).length > 0;
+  if (art === "atlas") return !!LM.atlas;
   return true;
 }
 // Ist Aufgabe j von Schritt i erledigt? Liefert { ok, warum } (warum = was noch fehlt)
@@ -560,6 +624,7 @@ function aufgabeStand(t, i, j) {
   }
   if (art === "quiz") return { ok: !!st[ziel], warum: "Schaff das Quiz einmal ohne Fehler." };
   if (art === "karten") return { ok: !!st[ziel], warum: "Wisse alle Karten beim ersten Mal." };
+  if (art === "atlas") return { ok: !!st[ziel], warum: "Blättere einmal durch alle Seiten." };
   if (art === "merk") return { ok: !!st[ziel], warum: "Lies die Merkzettel." };
   if (art === "korrektur") return { ok: !!st[ziel], warum: "Schau dir deine Korrekturen an." };
   if (art === "fehlercheck") return { ok: !!st[ziel], warum: "Geh alle deine Fehler durch, bis jeder einmal richtig ist." };
@@ -816,6 +881,7 @@ function seiteUeben(t, uid) {
       <p class="leise">${esc(u.titel)} · Aufgabe ${nr + 1} von ${u.aufgaben.length}</p>
       <div class="punkte">${u.aufgaben.map((_, i) => `<i class="${(S.uebung[key][i] || {}).ok ? "ok" : i === nr ? "jetzt" : ""}"></i>`).join("")}</div>
       ${u.anleitung ? `<p>${fmt(u.anleitung)}</p>` : ""}
+      ${u.atlas && LM.atlas ? `<div class="knoepfe" style="margin:0 0 12px"><a class="btn hell" href="#/atlas">🗺️ Atlas öffnen</a></div>` : ""}
       <div class="aufgabe-box">
         <p class="satz">${fmt(a.frage)}</p>
         ${a.sprich ? `<div class="knoepfe" style="margin:0 0 12px"><button class="btn" id="hoer">🔊 Anhören</button></div>` : ""}
@@ -2012,11 +2078,260 @@ function seiteBericht() {
   });
 }
 
+// ---------- Digitaler Atlas zum Blättern (Guido und Valentina, 28.12.2026) ----------
+// Inhalte: LM.atlas (inhalt/atlas.js im Eltern-Repo). Karten werden als SVG aus Länge/Breite gezeichnet, Planquadrate und
+// Register daraus berechnet, damit beides immer zusammenpasst. Blättern mit Pfeilen oder Wischen, wie im Papier-Atlas:
+// Das Register nennt nur Seite und Planquadrat, es springt nicht zur Karte. Übungen mit atlas: true zeigen „Atlas öffnen“.
+const ATLAS_FARBEN = ["#b9dba0", "#f3e6a0", "#dcae6c", "#a8733f"];
+const ATLAS_ART = { meer: "Meer", ozean: "Ozean", gebirge: "Gebirge", landschaft: "Landschaft", insel: "Insel", see: "See", staat: "Staat", kontinent: "Kontinent" };
+const ATLAS_ABC = "ABCDEFGHIJKLMN";
+// Ortszeichen: r = Radius, s = Schriftgröße (Anteil)
+const ATLAS_ORT = { haupt: { r: 5, s: 1.08 }, s1: { r: 4.6, s: 1.05 }, s2: { r: 4, s: 1 }, s3: { r: 3.2, s: .88 }, s4: { r: 2.4, s: .8 } };
+let atlasZurueck = "", atlasZoom = 1, atlasNetz = true, atlasLineal = false, atlasPunkte = [];
+const atl1 = (v) => Math.round(v * 10) / 10;
+function atlasProjektion(k) {
+  const R = 6371, rad = Math.PI / 180, mitte = (k.lat[0] + k.lat[1]) / 2 * rad, B = 1000;   // B = Breite der Karte in Zeichen-Einheiten
+  const hoeheKm = (k.lat[1] - k.lat[0]) * rad * R, zelleKm = hoeheKm / k.zeilen, f = B / (zelleKm * k.spalten), H = hoeheKm * f, zelle = zelleKm * f;
+  const xy = (p) => {
+    const dl = (p[0] - k.lonMitte) * rad, b = p[1] * rad;
+    if (k.flach) return [B / 2 + dl * R * f, H / 2 - b * R * f];
+    // flächentreue Azimutalprojektion: Das Gradnetz ist gebogen wie im echten Atlas, Entfernungen stimmen fast überall
+    const q = Math.sqrt(2 / (1 + Math.sin(mitte) * Math.sin(b) + Math.cos(mitte) * Math.cos(b) * Math.cos(dl)));
+    return [B / 2 + f * R * q * Math.cos(b) * Math.sin(dl), H / 2 - f * R * q * (Math.cos(mitte) * Math.sin(b) - Math.sin(mitte) * Math.cos(b) * Math.cos(dl))];
+  };
+  const feld = (p) => { const q = xy(p), s = Math.floor(q[0] / zelle), z = Math.floor(q[1] / zelle);
+    return s < 0 || z < 0 || s >= k.spalten || z >= k.zeilen ? "" : ATLAS_ABC[s] + (z + 1); };
+  return { B, H, zelle, cm: k.kmProCm * f, xy, feld };
+}
+const atlasName = (n) => n === "GROSSBRITANNIEN" ? "Großbritannien" : n.length > 3 && n === n.toUpperCase() ? n[0] + n.slice(1).toLowerCase() : n;
+function atlasRegister() {
+  const m = {};
+  LM.atlas.seiten.filter((s) => s.art === "karte").forEach((s) => {
+    const k = LM.atlas.karten[s.karte], pr = atlasProjektion(k);
+    const dazu = (n, art, p) => { const f = pr.feld(p); if (!f) return;
+      const name = atlasName(n), key = name + "|" + art; (m[key] = m[key] || { name, art, wo: [] }).wo.push({ seite: s.nr, feld: f }); };
+    k.orte.forEach((o) => dazu(o.n, "", o.p));
+    k.berge.forEach((o) => dazu(o.n, "Berg", o.p));
+    k.fluesse.forEach((o) => dazu(o.n, "Fluss", o.l));
+    k.namen.forEach((o) => dazu(o.n, ATLAS_ART[o.t] || "", o.p));
+  });
+  return Object.keys(m).map((x) => m[x]).sort((a, b) => a.name.localeCompare(b.name, "de"));
+}
+function atlasPunkt(x, y, art, f) {
+  const r = ATLAS_ORT[art].r * f;
+  if (art === "haupt") return `<rect x="${atl1(x - r)}" y="${atl1(y - r)}" width="${atl1(2 * r)}" height="${atl1(2 * r)}" fill="#c4302a" stroke="#fff" stroke-width="${atl1(f)}"/>`;
+  if (art === "s1") return `<circle cx="${atl1(x)}" cy="${atl1(y)}" r="${atl1(r)}" fill="#fff" stroke="#1b2333" stroke-width="${atl1(1.6 * f)}"/><circle cx="${atl1(x)}" cy="${atl1(y)}" r="${atl1(r * .5)}" fill="#1b2333"/>`;
+  if (art === "s2") return `<circle cx="${atl1(x)}" cy="${atl1(y)}" r="${atl1(r)}" fill="#1b2333"/>`;
+  return `<circle cx="${atl1(x)}" cy="${atl1(y)}" r="${atl1(r)}" fill="#fff" stroke="#1b2333" stroke-width="${atl1(1.4 * f)}"/>`;
+}
+function atlasGradnetz(k, pr, kl, gr, text) {
+  const g = k.gradAbstand, linien = [], rand = [], weit = k.flach ? 180 : 80;
+  const pfad = (l) => "M" + l.map((p) => { const q = pr.xy(p); return atl1(q[0]) + " " + atl1(q[1]); }).join("L");
+  const grad = (w, plus, minus) => Math.abs(w) + "°" + (w === 0 || Math.abs(w) === 180 ? "" : " " + (w > 0 ? plus : minus));
+  const drin = (q) => q[0] >= -.01 && q[0] <= pr.B + .01 && q[1] >= -.01 && q[1] <= pr.H + .01;
+  for (let b = -90; b <= 90; b += g) {
+    const l = [];
+    for (let x = -weit; x <= weit; x += .5) l.push([k.lonMitte + x, b]);
+    const e = l.map(pr.xy).filter(drin)[0];
+    if (!e) continue;
+    linien.push(pfad(l));
+    if (e[0] < 30 && Math.abs(b) < 90) rand.push(text(4, e[1] - 3, grad(b, "N", "S"), "atl-grad", gr * .85));
+  }
+  for (let x = -180; x <= 180; x += g) {
+    if (Math.abs(x - k.lonMitte) > weit) continue;
+    const l = [];
+    for (let b = Math.max(-90, k.lat[0] - 6); b <= Math.min(90, k.lat[1] + 6); b += .25) l.push([x, b]);
+    const e = l.map(pr.xy).filter(drin)[0];
+    if (!e) continue;
+    linien.push(pfad(l));
+    if (e[1] > pr.H - 30 && e[0] < pr.B - 30) rand.push(text(e[0] + 3, pr.H - 5, grad(x, "O", "W"), "atl-grad", gr * .85));
+  }
+  let aus = `<path d="${linien.join("")}" fill="none" stroke="#5a6b86" stroke-width="${atl1(.9 * kl)}" opacity=".6"/>`;
+  (k.linien || []).forEach((l) => {
+    const waag = l.breite !== undefined, haupt = l.breite === 0 || l.laenge === 0;
+    const a = pr.xy(waag ? [-180, l.breite] : [l.laenge, 90]), e = pr.xy(waag ? [180, l.breite] : [l.laenge, -90]);
+    aus += `<path d="M${atl1(a[0])} ${atl1(a[1])}L${atl1(e[0])} ${atl1(e[1])}" stroke="#c4302a" stroke-width="${atl1((haupt ? 1.8 : 1) * kl)}" ${haupt ? "" : `stroke-dasharray="6 4"`}/>`
+      + (waag ? (l.links ? text(a[0] + 6, a[1] - 3, l.n, "atl-linie", gr * .8) : text(e[0] - 6, e[1] - 3, l.n, "atl-linie", gr * .8, `text-anchor="end"`)) : text(a[0] + 4, a[1] + gr + 2, l.n, "atl-linie", gr * .8));
+  });
+  return aus + rand.join("");
+}
+function atlasKarteSvg(k) {
+  const pr = atlasProjektion(k), kl = Math.pow(atlasZoom, -0.6), gr = k.schrift * kl, t = [];
+  // Weiche Linie durch alle Punkte (Catmull-Rom als Bézierkurve), damit Küsten und Flüsse nicht eckig aussehen
+  const pfad = (l, zu) => {
+    const q = l.map(pr.xy), n = q.length, bei = (i) => zu ? q[(i + n) % n] : q[Math.max(0, Math.min(n - 1, i))], w = .14;
+    let d = "M" + atl1(q[0][0]) + " " + atl1(q[0][1]);
+    for (let i = 0; i < (zu ? n : n - 1); i++) { const a = bei(i - 1), b = bei(i), c = bei(i + 1), e = bei(i + 2);
+      d += "C" + [b[0] + (c[0] - a[0]) * w, b[1] + (c[1] - a[1]) * w, c[0] - (e[0] - b[0]) * w, c[1] - (e[1] - b[1]) * w, c[0], c[1]].map(atl1).join(" "); }
+    return d + (zu ? "Z" : "");
+  };
+  const flaeche = (l) => (l || []).map((p) => pfad(p, true)).join("");
+  const text = (x, y, s, klasse, a, extra) => `<text x="${atl1(x)}" y="${atl1(y)}" class="${klasse}" font-size="${atl1(a)}" ${extra || ""}>${esc(s)}</text>`;
+  const land = flaeche(k.land);
+  t.push(`<rect width="${pr.B}" height="${atl1(pr.H)}" fill="#cfe6f5"/>`);
+  if (k.nachbarn) t.push(`<path d="${flaeche(k.nachbarn)}" fill="#efe9dc" stroke="#9fb4c4" stroke-width="1"/>`);
+  t.push(`<path d="${land}" fill="${ATLAS_FARBEN[0]}"/><clipPath id="atl-land"><path d="${land}"/></clipPath><g clip-path="url(#atl-land)">`
+    + k.hoehen.map((h) => `<path d="${pfad(h.p, true)}" fill="${ATLAS_FARBEN[h.stufe]}" stroke="${ATLAS_FARBEN[h.stufe]}" stroke-width="7" stroke-linejoin="round"/>`).join("") + "</g>");
+  t.push(`<path d="${land}" fill="none" stroke="${k.nachbarn ? "#8d4a6b" : "#6f8ea3"}" stroke-width="${atl1((k.nachbarn ? 2.2 : 1.1) * kl)}" stroke-linejoin="round"/>`);
+  if (k.eis) t.push(`<path d="${flaeche(k.eis)}" fill="#fff" stroke="#9fb4c4" stroke-width="1"/>`);
+  t.push(`<path d="${flaeche(k.wasser)}" fill="#8fc3e6" stroke="#4b8fc0" stroke-width=".8"/>`);
+  t.push(k.fluesse.map((f) => `<path d="${pfad(f.p)}" fill="none" stroke="#2f7fc1" stroke-width="${atl1(2 * kl)}" stroke-linejoin="round" stroke-linecap="round"/>`).join(""));
+  if (atlasNetz) t.push(atlasGradnetz(k, pr, kl, gr, text));
+  // Planquadrate
+  const pq = [];
+  for (let i = 1; i < k.spalten; i++) pq.push(`M${atl1(i * pr.zelle)} 0V${atl1(pr.H)}`);
+  for (let i = 1; i < k.zeilen; i++) pq.push(`M0 ${atl1(i * pr.zelle)}H${pr.B}`);
+  t.push(`<path d="${pq.join("")}" stroke="#2343a6" stroke-width="${atl1(1.2 * kl)}" opacity=".5"/>`);
+  // Namen, Flüsse, Berge, Orte
+  const groesse = { ozean: 1.35, meer: 1.15, kontinent: 1.35, staat: 1, landschaft: .95, gebirge: .95, insel: .85, see: .85 };
+  k.namen.forEach((o) => { const q = pr.xy(o.p); t.push(text(q[0], q[1], o.n, "atl-" + o.t, gr * groesse[o.t], `text-anchor="middle"`)); });
+  k.fluesse.forEach((f) => { const q = pr.xy(f.l); t.push(text(q[0], q[1], f.n, "atl-fluss", gr * .85, `text-anchor="middle"`)); });
+  const beschriften = (o, q, s, klasse, a, r) => {
+    const l = o.l || "r", x = l === "l" ? q[0] - r - 2 : l === "r" ? q[0] + r + 2 : q[0], y = l === "o" ? q[1] - r - 3 : l === "u" ? q[1] + r + a * .85 : q[1] + a * .35;
+    return text(x, y, s, klasse, a, `text-anchor="${l === "l" ? "end" : l === "r" ? "start" : "middle"}"`);
+  };
+  k.berge.forEach((o) => { const q = pr.xy(o.p), r = gr * .45;
+    t.push(`<path d="M${atl1(q[0])} ${atl1(q[1] - r)}l${atl1(r)} ${atl1(r * 1.7)}h${atl1(-2 * r)}z" fill="#3b2a1a"/>` + beschriften(o, q, `${o.n} ${o.h}`, "atl-berg", gr * .82, r)); });
+  k.orte.forEach((o) => { const q = pr.xy(o.p), st = ATLAS_ORT[o.t];
+    t.push(atlasPunkt(q[0], q[1], o.t, gr / 12) + beschriften(o, q, o.n, "atl-ort" + (o.lh || o.t === "haupt" ? " atl-lh" : "") + (o.t === "haupt" || o.t === "s1" ? " atl-gross" : ""), gr * st.s, st.r * gr / 12)); });
+  t.push(`<g id="atl-mess"></g>`);
+  return `<svg id="atl-svg" viewBox="0 0 ${pr.B} ${atl1(pr.H)}" xmlns="http://www.w3.org/2000/svg">${t.join("")}</svg>`;
+}
+const atlasMassstab = (k) => "1 : " + String(k.kmProCm * 100000).replace(/\B(?=(\d{3})+$)/g, " ");
+function atlasInhalt() {
+  return `<h2>Inhaltsverzeichnis</h2><p class="leise">Du suchst eine <b>Karte</b>? Dann bist du hier richtig. Du suchst einen <b>Ort</b>? Dann blättere nach hinten zum <b>Register</b>.</p>
+    <div class="atl-inhalt">${LM.atlas.seiten.map((x, i) => `<a href="#/atlas/${i + 1}"><span>${esc(x.titel)}${x.art === "karte" ? ` <small>${atlasMassstab(LM.atlas.karten[x.karte])}</small>` : ""}</span><i></i><b>${esc(x.nr)}</b></a>`).join("")}</div>`;
+}
+function atlasLegende() {
+  const z = (bild, txt) => `<div class="atl-zeichen"><svg viewBox="0 0 60 26" width="60" height="26">${bild}</svg><span>${txt}</span></div>`;
+  const kasten = (farbe) => `<rect x="10" y="3" width="40" height="20" fill="${farbe}" stroke="#8b8b7a"/>`;
+  const orte = [["haupt", "Hauptstadt eines Staates"], ["s1", "über 1 000 000 Einwohner"], ["s2", "500 000 bis 1 000 000 Einwohner"], ["s3", "100 000 bis 500 000 Einwohner"], ["s4", "unter 100 000 Einwohner"]];
+  return `<h2>Zeichenerklärung (Legende)</h2><p class="leise">Diese Zeichen gelten für alle Karten in diesem Atlas.</p><div class="atl-legende">
+    <div><h3>Orte</h3>${orte.map((o) => z(atlasPunkt(30, 13, o[0], 1.3), o[1])).join("")}
+      ${z(`<text x="30" y="17" text-anchor="middle" font-size="13" class="atl-lh">Kiel</text>`, "unterstrichen: Hauptstadt eines Staates oder Bundeslandes")}
+      <h3 style="margin-top:14px">Landschaft</h3>${z(`<path d="M30 4l9 16H21z" fill="#3b2a1a"/>`, "Berg mit Höhe über dem Meeresspiegel (in Metern)")}${z(`<path d="M3 18Q18 2 32 13T57 9" fill="none" stroke="#2f7fc1" stroke-width="2.5"/>`, "Fluss")}${z(`<ellipse cx="30" cy="13" rx="20" ry="9" fill="#8fc3e6" stroke="#4b8fc0"/>`, "See")}</div>
+    <div><h3>Linien und Flächen</h3>${z(`<path d="M3 13H57" stroke="#8d4a6b" stroke-width="3"/>`, "Umriss von Deutschland (Grenze und Küste)")}${z(`<path d="M3 13H57" stroke="#2343a6" stroke-width="1.5" opacity=".6"/>`, "Rand eines Planquadrats")}${z(`<path d="M3 17Q30 9 57 17" fill="none" stroke="#5a6b86" stroke-width="1.5"/>`, "Linie des Gradnetzes")}${z(kasten("#cfe6f5"), "Meer")}${z(kasten("#efe9dc"), "Nachbarland (ohne Höhen gezeichnet)")}${z(kasten("#fff"), "Eis")}
+      <h3 style="margin-top:14px">Landhöhen</h3>${LM.atlas.seiten.filter((x) => x.art === "karte").map((x) => `<p class="klein" style="margin:8px 0 2px"><b>${esc(x.titel.split(" – ")[0])}</b></p>`
+      + LM.atlas.karten[x.karte].stufen.map((n, i) => n ? z(kasten(ATLAS_FARBEN[i]), esc(n)) : "").reverse().join("")).join("")}</div></div>`;
+}
+function atlasAnleitung() {
+  const kiel = atlasRegister().find((e) => e.name === "Kiel");
+  return `<h2>So arbeitest du mit dem Atlas</h2>
+    <div class="erkl gut"><b>Einen Ort finden</b><br>1. Blättere nach hinten zum <b>Register</b>. Die Namen stehen von A bis Z.<br>2. Merk dir <b>Seite</b> und <b>Planquadrat</b>, zum Beispiel „Kiel ${kiel ? kiel.wo[0].seite + " " + kiel.wo[0].feld : ""}“.<br>3. Blättere zur Seite. Such oben den <b>Buchstaben</b> (Spalte) und links die <b>Zahl</b> (Zeile).<br>4. Wo sich beide treffen, liegt dein Ort.</div>
+    <div class="erkl gut"><b>Eine Entfernung messen</b><br>1. Tipp bei der Karte auf <b>📏 Lineal</b> und dann auf <b>zwei Orte</b>.<br>2. Das Lineal zeigt dir die <b>Zentimeter</b> auf der Karte.<br>3. Rechne mit dem <b>Maßstab</b> aus, wie viele <b>Kilometer</b> das in echt sind. Der Maßstab steht über der Karte.</div>
+    <div class="erkl gut"><b>Die Lage im Gradnetz ablesen</b><br>1. Schalte das <b>🌐 Gradnetz</b> ein.<br>2. Die Zahlen am <b>linken Rand</b> sind die <b>Breite</b> (N oder S), die Zahlen am <b>unteren Rand</b> die <b>Länge</b> (O oder W).<br>3. Schreib immer zuerst die Breite, dann die Länge.</div>
+    <div class="erkl gut"><b>Blättern und vergrößern</b><br>Wisch nach links oder rechts oder nimm die Pfeile. Mit <b>+</b> wird die Karte größer. Dann kannst du sie mit dem Finger verschieben.</div>
+    <p class="leise klein" style="margin-top:14px">Die Karten sind selbst gezeichnet und vereinfacht. Dein Schulatlas zeigt mehr Orte und genauere Höhen. Das Nachschlagen funktioniert dort genauso.</p>`;
+}
+function atlasRegisterSeite() {
+  const gruppen = {};
+  atlasRegister().forEach((e) => { const b = e.name[0].normalize("NFD")[0].toUpperCase(); (gruppen[b] = gruppen[b] || []).push(e); });
+  const bs = Object.keys(gruppen).sort();
+  return `<h2>Register</h2><p class="leise">Hinter jedem Namen stehen die <b>Seite</b> und das <b>Planquadrat</b>. Manche Namen findest du auf mehreren Karten.</p>
+    <div class="atl-abc">${bs.map((b) => `<button data-abc="${b}">${b}</button>`).join("")}</div>
+    <div class="atl-register">${bs.map((b) => `<section id="abc-${b}"><h3>${b}</h3>${gruppen[b].map((e) => `<p>${esc(e.name)}${e.art ? ` <small>(${e.art})</small>` : ""} <b>${e.wo.map((w) => `${w.seite}&nbsp;${w.feld}`).join(", ")}</b></p>`).join("")}</section>`).join("")}</div>`;
+}
+function atlasKartenSeite(s) {
+  const k = LM.atlas.karten[s.karte];
+  return `<div class="atl-kopfzeile"><h2>${esc(s.titel)}</h2><p>Maßstab <b>${atlasMassstab(k)}</b>${k.flach ? ` <small class="leise">(nur am Äquator genau)</small>` : ""}</p></div>
+    <div class="atl-werkzeug nicht-drucken"><button id="atl-minus" aria-label="Kleiner">−</button><button id="atl-plus" aria-label="Größer">+</button>
+      <button id="atl-netz" class="${atlasNetz ? "an" : ""}">🌐 Gradnetz</button>${k.flach ? "" : `<button id="atl-lineal" class="${atlasLineal ? "an" : ""}">📏 Lineal</button>`}<span id="atl-info"></span></div>
+    <div class="atl-rahmen"><div class="atl-buchst"><div id="atl-b">${ATLAS_ABC.slice(0, k.spalten).split("").map((b) => `<span>${b}</span>`).join("")}</div></div>
+      <div class="atl-mitte"><div class="atl-zahlen"><div id="atl-z">${ATLAS_ABC.slice(0, k.zeilen).split("").map((_, i) => `<span>${i + 1}</span>`).join("")}</div></div><div class="atl-fenster" id="atl-fenster"></div></div></div>
+    <div class="atl-leiste" id="atl-leiste"></div>
+    <div class="atl-farben">${k.stufen.map((n, i) => n ? `<span><i style="background:${ATLAS_FARBEN[i]}"></i>${esc(n)}</span>` : "").join("")}</div>`;
+}
+function atlasKarteZeigen(k) {
+  const f = $("#atl-fenster"), pr = atlasProjektion(k), breit = f.clientWidth, hoch = breit * pr.H / pr.B;
+  // Beim Vergrößern bleibt die Mitte in der Mitte. Beim ersten Vergrößern mit angetipptem Lineal-Punkt: dorthin.
+  const alt = f.firstChild ? [(f.scrollLeft + breit / 2) / f.scrollWidth, (f.scrollTop + f.clientHeight / 2) / f.scrollHeight] : [.5, .5];
+  f.style.height = Math.round(hoch) + "px";
+  f.innerHTML = atlasKarteSvg(k);
+  const svg = $("#atl-svg");
+  svg.style.width = Math.round(breit * atlasZoom) + "px";
+  svg.style.height = Math.round(hoch * atlasZoom) + "px";
+  // Buchstaben und Zahlen am Rand wandern beim Verschieben mit
+  const rand = () => { const b = $("#atl-b"), z = $("#atl-z"); if (!b || !z) return;
+    b.style.transform = `translateX(${-f.scrollLeft}px)`; z.style.transform = `translateY(${-f.scrollTop}px)`; };
+  $("#atl-b").style.width = breit * atlasZoom + "px";
+  $("#atl-z").style.height = hoch * atlasZoom + "px";
+  f.scrollLeft = alt[0] * breit * atlasZoom - breit / 2;
+  f.scrollTop = alt[1] * hoch * atlasZoom - hoch / 2;
+  f.onscroll = rand; rand();
+  // Maßstabsleiste: wächst beim Vergrößern mit, dafür weniger Kästchen
+  let leiste = "";
+  const kaestchen = Math.max(1, Math.round(4 / atlasZoom));
+  for (let i = 0; i < kaestchen; i++) leiste += `<i style="width:${atl1(pr.cm / pr.B * breit * atlasZoom)}px" class="${i % 2 ? "" : "voll"}"></i>`;
+  $("#atl-leiste").innerHTML = leiste + `<span><b>0 bis ${k.kmProCm * kaestchen} km</b> <small class="leise">(1 Kästchen = 1 cm auf der Karte)</small></span>`;
+  $("#atl-minus").disabled = atlasZoom <= 1;
+  $("#atl-plus").disabled = atlasZoom >= 4;
+  // Lineal: zwei Punkte antippen, nahe Orte und Berge werden genau getroffen
+  const messen = () => {
+    const g = $("#atl-mess"), kl = Math.pow(atlasZoom, -0.6), a = atlasPunkte[0], b = atlasPunkte[1], info = $("#atl-info");
+    if (!atlasLineal) { g.innerHTML = ""; info.innerHTML = ""; return; }
+    g.innerHTML = (b ? `<path d="M${a.x} ${a.y}L${b.x} ${b.y}" stroke="#d0006f" stroke-width="${3 * kl}"/>` : "")
+      + atlasPunkte.map((p) => `<circle cx="${p.x}" cy="${p.y}" r="${8 * kl}" fill="none" stroke="#d0006f" stroke-width="${3 * kl}"/>`).join("");
+    info.innerHTML = !a ? "Tipp auf den ersten Ort." : !b ? `<b>${esc(a.n || "Punkt")}</b> – jetzt den zweiten Ort antippen.`
+      : `${esc(a.n || "Punkt")} – ${esc(b.n || "Punkt")}: <b>${(Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y)) / pr.cm).toFixed(1).replace(".", ",")} cm</b> auf der Karte`;
+  };
+  svg.addEventListener("click", (e) => {
+    if (!atlasLineal) return;
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * pr.B, y = (e.clientY - r.top) / r.height * pr.H;
+    let p = { x, y, n: "" }, d = 24 / r.width * pr.B;
+    k.orte.concat(k.berge).forEach((o) => { const q = pr.xy(o.p), w = Math.sqrt((q[0] - x) * (q[0] - x) + (q[1] - y) * (q[1] - y)); if (w < d) { d = w; p = { x: q[0], y: q[1], n: o.n }; } });
+    atlasPunkte = atlasPunkte.length === 1 ? [atlasPunkte[0], p] : [p];
+    messen();
+  });
+  messen();
+}
+function seiteAtlas(nr) {
+  if (!LM.atlas) return seiteStart();
+  const seiten = LM.atlas.seiten, alt = S.atlas || { seite: 0, gesehen: {} };
+  const i = Math.max(1, Math.min(seiten.length, parseInt(nr, 10) || alt.seite || 1)), s = seiten[i - 1];
+  const richtung = !alt.seite || alt.seite === i ? "" : alt.seite < i ? "atl-vor" : "atl-rueck";
+  alt.seite = i; alt.gesehen[s.nr] = true; S.atlas = alt;
+  // Lernplan-Ziel „atlas“: einmal durch alle Seiten geblättert
+  if (seiten.every((x) => alt.gesehen[x.nr])) LM.themen.forEach((t) => { if (!arbeitVorbei(t)) zielGeschafft(t, "atlas"); });
+  speichern();
+  atlasZoom = 1; atlasPunkte = [];
+  const ecken = s.nr.split("/"), inhalt = { inhalt: atlasInhalt, legende: atlasLegende, anleitung: atlasAnleitung, register: atlasRegisterSeite, karte: atlasKartenSeite }[s.art];
+  app().innerHTML = `${atlasZurueck ? `<a class="zurueck" href="${esc(atlasZurueck)}">‹ ${/\/ueben\/./.test(atlasZurueck) ? "Zurück zur Übung" : "Zurück"}</a>` : `<a class="zurueck" href="#/">‹ Meine Lernmappe</a>`}
+    <div class="atl-buch" id="atl-buch"><div class="atl-seite ${richtung}">${inhalt(s)}
+      <div class="atl-fuss"><span>${esc(ecken[0])}</span><small>${esc(LM.atlas.titel)}</small><span>${esc(ecken[1] || "")}</span></div></div></div>
+    <div class="atl-blaettern nicht-drucken"><button class="btn" id="atl-links" ${i === 1 ? "disabled" : ""}>‹ Blättern</button>
+      <button class="btn" id="atl-rechts" ${i === seiten.length ? "disabled" : ""}>Blättern ›</button></div>`;
+  const geh = (d) => { if (i + d >= 1 && i + d <= seiten.length) location.hash = "#/atlas/" + (i + d); };
+  $("#atl-links").addEventListener("click", () => geh(-1));
+  $("#atl-rechts").addEventListener("click", () => geh(1));
+  $$("[data-abc]").forEach((b) => b.addEventListener("click", () => $("#abc-" + b.dataset.abc).scrollIntoView()));
+  // Wischen blättert (nicht, solange die Karte vergrößert ist, dann verschiebt der Finger die Karte)
+  let start = null;
+  $("#atl-buch").addEventListener("touchstart", (e) => { start = e.touches.length === 1 && atlasZoom === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+  $("#atl-buch").addEventListener("touchend", (e) => {
+    if (!start) return;
+    const x = e.changedTouches[0].clientX - start[0], y = e.changedTouches[0].clientY - start[1];
+    start = null;
+    if (Math.abs(x) > 70 && Math.abs(y) < 45) geh(x < 0 ? 1 : -1);
+  }, { passive: true });
+  if (s.art !== "karte") return;
+  const k = LM.atlas.karten[s.karte];
+  if (k.flach) atlasLineal = false;
+  atlasKarteZeigen(k);
+  const zoomen = (z) => { atlasZoom = Math.max(1, Math.min(4, z)); atlasKarteZeigen(k); };
+  $("#atl-plus").addEventListener("click", () => zoomen(atlasZoom + (atlasZoom < 2 ? .5 : 1)));
+  $("#atl-minus").addEventListener("click", () => zoomen(atlasZoom - (atlasZoom <= 2 ? .5 : 1)));
+  $("#atl-netz").addEventListener("click", () => { atlasNetz = !atlasNetz; $("#atl-netz").className = atlasNetz ? "an" : ""; atlasKarteZeigen(k); });
+  ($("#atl-lineal") || KEIN).addEventListener("click", () => { atlasLineal = !atlasLineal; atlasPunkte = []; $("#atl-lineal").className = atlasLineal ? "an" : ""; atlasKarteZeigen(k); });
+}
+// iPad gedreht: Karte neu einpassen
+window.addEventListener("resize", () => { const s = LM.atlas && $("#atl-fenster") && LM.atlas.seiten[S.atlas.seite - 1]; if (s && s.karte) atlasKarteZeigen(LM.atlas.karten[s.karte]); });
+
 // ---------- Navigation ----------
 function route() {
   const seite = location.hash.replace(/^#\/?/, "").split("/")[0];
   if (seite !== "nachrichten") letzteSeite = location.hash || "#/";
   if (seite !== "wiederholen") wdhZurueck = location.hash || "#/";
+  if (seite !== "atlas") atlasZurueck = /^#\/t\//.test(location.hash) ? location.hash : "";
   seiteZeigen();
   // Unten auf jeder Seite (außer Start und Nachrichten): Hilfe-Link zu Papa
   if (seite && seite !== "nachrichten" && !$("#hilfe-zeile")) app().insertAdjacentHTML("beforeend", `<p class="hilfe-zeile nicht-drucken" id="hilfe-zeile"><a href="#/nachrichten">💬 Klappt etwas nicht? Schreib Papa</a></p>`);
@@ -2031,6 +2346,7 @@ function seiteZeigen() {
   if (p[0] === "ergebnisse") return seiteErgebnisse();
   if (p[0] === "foto") return seiteFoto(p[1], p[2], p[3]);
   if (p[0] === "buch") return seiteBuch();
+  if (p[0] === "atlas") return seiteAtlas(p[1]);
   if (p[0] === "stoff") return seiteStoff(thema(p[1]));
   if (p[0] === "wiederholen") return seiteWiederholen();
   if (p[0] === "nachrichten") return seiteNachrichten();
